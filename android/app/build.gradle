@@ -1,0 +1,33 @@
+android {
+    compileSdkVersion 33
+    buildToolsVersion "33.0.0"
+    
+    defaultConfig {
+        applicationId "com.posecorrection.app"
+        minSdkVersion 21
+        targetSdkVersion 33
+        versionCode 1
+        versionName "1.0.0"
+        
+        // Camera permissions
+        manifestPlaceholders = [
+            cameraPermission: "android.permission.CAMERA"
+        ]
+    }
+    
+    // Camera and ML model optimization
+    packagingOptions {
+        pickFirst '**/libc++_shared.so'
+        pickFirst '**/libjsc.so'
+    }
+    
+    // Enable multidex for large app
+    defaultConfig {
+        multiDexEnabled true
+    }
+}
+
+dependencies {
+    implementation 'androidx.multidex:multidex:2.0.1'
+    implementation 'com.google.android.gms:play-services-vision:20.1.3'
+}
